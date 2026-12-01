@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan Philipp Puerto — Web Designer & Front-End Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              900: '#4c1d95',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Ambient Flowing Violet Neon Beam & Circuit Grid */
+    @keyframes beamFlowH {
+      0% { transform: translateX(-100%); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateX(200%); opacity: 0; }
+    }
+    @keyframes beamFlowV {
+      0% { transform: translateY(-100%); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.85; }
+      100% { transform: translateY(200%); opacity: 0; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.05); }
+    }
+    .violet-beam-h {
+      position: absolute;
+      height: 1.5px;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), #a855f7, #e879f9, transparent);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.75), 0 0 28px rgba(124, 58, 237, 0.45);
+      animation: beamFlowH 7s linear infinite;
+    }
+    .violet-beam-v {
+      position: absolute;
+      width: 1.5px;
+      height: 45%;
+      background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.2), #a855f7, #e879f9, transparent);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.75), 0 0 28px rgba(124, 58, 237, 0.45);
+      animation: beamFlowV 8s linear infinite;
+    }
+    .ambient-orb {
+      animation: pulseGlow 8s ease-in-out infinite;
+    }
+    .neon-card {
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .neon-card:hover {
+      box-shadow: 0 12px 32px -10px rgba(139, 92, 246, 0.28), 0 0 0 1px rgba(168, 85, 247, 0.45);
+    }
+    .dark .neon-card:hover {
+      box-shadow: 0 14px 36px -10px rgba(139, 92, 246, 0.42), 0 0 18px rgba(139, 92, 246, 0.18);
+    }
+
+    /* Fluid Adaptive Scaling for Mobile, Tablet, PC & Large TV Displays */
+    html {
+      font-size: clamp(15px, 0.35vw + 14px, 20px);
+    }
+    .fluid-hero-title {
+      font-size: clamp(2.1rem, 3.8vw + 1rem, 4.75rem);
+      line-height: 1.1;
+    }
+    .fluid-section-title {
+      font-size: clamp(1.75rem, 2.2vw + 1rem, 3rem);
+      line-height: 1.18;
+    }
+    @media (min-width: 1920px) {
+      .tv-container {
+        max-width: 1680px !important;
+      }
+    }
+
+    /* Interactive Spider-Man Mask Hover Reveal */
+    .spidey-avatar-wrap .spidey-mask-overlay {
+      opacity: 0;
+      transform: translateY(-10%) scale(0.94);
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .spidey-avatar-wrap:hover .spidey-mask-overlay,
+    .spidey-avatar-wrap.spidey-active .spidey-mask-overlay {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .spidey-avatar-wrap:hover .spidey-badge,
+    .spidey-avatar-wrap.spidey-active .spidey-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#07060e] dark:text-slate-100 font-sans antialiased selection:bg-violet-600 selection:text-white transition-colors duration-300 relative overflow-x-hidden">
+
+  <!-- Global Ambient Flowing Violet Lines Layer (Gaming-Inspired yet Executive Clean) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <!-- Subtle Architectural Grid -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(139,92,246,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(139,92,246,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(139,92,246,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(139,92,246,0.08)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+    <!-- Flowing Horizontal Violet Glow Beams -->
+    <div class="violet-beam-h top-[16%]" style="animation-delay: 0s; animation-duration: 7.5s;"></div>
+    <div class="violet-beam-h top-[48%]" style="animation-delay: 2.5s; animation-duration: 9s;"></div>
+    <div class="violet-beam-h top-[82%]" style="animation-delay: 5s; animation-duration: 8s;"></div>
+    <!-- Flowing Vertical Violet Glow Beams -->
+    <div class="violet-beam-v left-[18%]" style="animation-delay: 1s; animation-duration: 8.5s;"></div>
+    <div class="violet-beam-v right-[22%]" style="animation-delay: 4s; animation-duration: 10s;"></div>
+    <!-- Soft Violet Ambient Glow Orbs -->
+    <div class="ambient-orb absolute -top-24 left-1/3 w-[34rem] h-[34rem] rounded-full bg-violet-600/10 dark:bg-violet-600/15 blur-[110px]"></div>
+    <div class="ambient-orb absolute bottom-10 right-10 w-[28rem] h-[28rem] rounded-full bg-fuchsia-600/10 dark:bg-purple-600/15 blur-[110px]" style="animation-delay: 3s;"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-[#110e20] text-white shadow-xl shadow-violet-950/40 border border-violet-500/40 text-sm font-medium">
+      <span id="toast-icon" class="text-violet-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-[#07060e]/80 border-b border-violet-200/60 dark:border-violet-900/40 transition-colors">
+    <!-- Subtle Top Neon Accent Line -->
+    <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent opacity-80"></div>
+    <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+      <div class="flex items-center justify-between h-16 2xl:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-lg shadow-violet-600/30 ring-1 ring-violet-400/40 group-hover:scale-105 transition-transform">
+            RP
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white leading-none">Ryan Puerto</span>
+            <span class="text-[11px] font-mono text-violet-600 dark:text-violet-400 mt-0.5">Web Designer</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#home" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-violet-600 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/60 border border-violet-200/70 dark:border-violet-700/40 transition-all">Home</a>
+          <a href="#profile" data-nav="profile" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-violet-50/60 dark:hover:bg-violet-950/40 transition-all">Profile</a>
+          <a href="#credentials" data-nav="credentials" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-violet-50/60 dark:hover:bg-violet-950/40 transition-all">Credentials</a>
+          <a href="#skills" data-nav="skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-violet-50/60 dark:hover:bg-violet-950/40 transition-all">Skills</a>
+          <a href="#projects" data-nav="projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-violet-50/60 dark:hover:bg-violet-950/40 transition-all">Projects</a>
+          <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-violet-50/60 dark:hover:bg-violet-950/40 transition-all">Contact</a>
+        </nav>
+
+        <!-- Right Controls (Theme Toggle & Mobile Menu Button) -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-violet-800/60 text-slate-600 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/50 transition-colors">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-violet-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold transition-all shadow-md shadow-violet-600/25">
+            <span>Hire / Connect</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-violet-800/60 text-slate-700 dark:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-950/50">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-violet-900/40 bg-white/95 dark:bg-[#0b0916]/95 backdrop-blur-xl px-4 pt-2 pb-4 space-y-1">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-violet-600 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/60">Home</a>
+      <a href="#profile" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-violet-950/40">Profile</a>
+      <a href="#credentials" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-violet-950/40">Credentials &amp; Process</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-violet-950/40">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-violet-950/40">Projects</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-violet-950/40">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- 1. HOME SECTION (HERO) -->
+    <section id="home" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 2xl:pt-32 2xl:pb-36 border-b border-violet-200/50 dark:border-violet-900/30">
+      <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 2xl:gap-16 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50/90 dark:bg-violet-950/80 border border-violet-300/70 dark:border-violet-700/60 text-violet-700 dark:text-violet-300 text-xs font-medium shadow-sm shadow-violet-500/10">
+              <span class="w-2 h-2 rounded-full bg-violet-500 animate-ping"></span>
+              <span>Available for Web Design &amp; Front-End Projects</span>
+            </div>
+
+            <h1 class="fluid-hero-title font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Hi, I’m <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-fuchsia-500 to-indigo-500 dark:from-violet-400 dark:via-fuchsia-400 dark:to-indigo-400">Ryan Philipp Puerto</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl 2xl:text-2xl font-medium text-slate-700 dark:text-slate-200">
+              Web Designer &amp; Front-End Web Developer
+            </p>
+
+            <p id="hero-bio" class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl 2xl:max-w-3xl">
+              I design and build clean, responsive, and interactive websites—combining thoughtful visual hierarchy, modern UI layouts, and functional browser experiences powered by HTML, CSS, JavaScript, and Firebase.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col xs:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/30 ring-1 ring-violet-400/30 transition-all">
+                <span>View My Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <button type="button" onclick="openCvModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/90 dark:bg-[#110e20]/90 border border-slate-300 dark:border-violet-800/70 hover:border-violet-500 dark:hover:border-violet-500 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all">
+                <svg class="w-4 h-4 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>View / Save CV</span>
+              </button>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="flex flex-wrap items-center gap-5 pt-3 text-sm text-slate-500 dark:text-slate-400">
+              <a href="https://github.com/pryanphilipp-cmd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                <span>github.com/pryanphilipp-cmd</span>
+              </a>
+              <span class="text-slate-300 dark:text-violet-800">•</span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Legazpi City, Albay, Philippines</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Visual Showcase Card with Glowing Violet Rim -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl p-[1px] bg-gradient-to-br from-violet-500/70 via-fuchsia-500/30 to-indigo-500/70 shadow-2xl shadow-violet-600/15">
+              <div class="rounded-2xl bg-white/95 dark:bg-[#0d0b1a]/95 backdrop-blur-xl p-6">
+                <!-- Browser Window Top Bar -->
+                <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-violet-900/40">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <span class="text-xs font-mono text-violet-600 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/70 border border-violet-200/60 dark:border-violet-800/50 px-3 py-1 rounded-lg">designer-profile.json</span>
+                </div>
+
+                <!-- Designer Summary Metrics -->
+                <div class="space-y-4">
+                  <div class="flex items-center gap-4">
+                    <div id="hero-spidey-box" onclick="this.classList.toggle('spidey-active')" title="Hover (or tap) for Spider-Man mode!" class="spidey-avatar-wrap relative w-20 h-20 rounded-2xl bg-gradient-to-tr from-violet-700 via-indigo-600 to-fuchsia-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-violet-600/35 overflow-hidden cursor-pointer group ring-2 ring-violet-400/50 shrink-0 select-none">
+                      <!-- Cutout Portrait (1.jpg with White Background Removed Automatically) -->
+                      <img id="hero-avatar-img" src="1.jpg" alt="Ryan Philipp Puerto" class="w-full h-full object-cover object-top relative z-10" />
+                      <span id="hero-avatar-initials" class="relative z-10 hidden">RP</span>
+
+                      <!-- Interactive Spider-Man Mask SVG Overlay on Hover/Tap -->
+                      <div class="spidey-mask-overlay absolute inset-0 z-20 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" aria-hidden="true">
+                          <defs>
+                            <radialGradient id="spideyRedHero" cx="50%" cy="38%" r="58%">
+                              <stop offset="0%" stop-color="#ef4444"/>
+                              <stop offset="65%" stop-color="#dc2626"/>
+                              <stop offset="100%" stop-color="#7f1d1d"/>
+                            </radialGradient>
+                          </defs>
+                          <!-- Mask Head Contour aligned over face -->
+                          <path d="M53,66 C53,24 147,24 147,66 C149,102 132,135 100,141 C68,135 51,102 53,66 Z" fill="url(#spideyRedHero)" stroke="#450a0a" stroke-width="2.5"/>
+                          <!-- Webbing Radial Lines -->
+                          <g stroke="#1f0707" stroke-width="1.35" opacity="0.72" fill="none">
+                            <path d="M100,82 L100,27"/>
+                            <path d="M100,82 L72,33"/>
+                            <path d="M100,82 L128,33"/>
+                            <path d="M100,82 L54,58"/>
+                            <path d="M100,82 L146,58"/>
+                            <path d="M100,82 L56,96"/>
+                            <path d="M100,82 L144,96"/>
+                            <path d="M100,82 L75,131"/>
+                            <path d="M100,82 L125,131"/>
+                            <path d="M100,82 L100,140"/>
+                            <!-- Concentric Web Rings -->
+                            <ellipse cx="100" cy="80" rx="18" ry="21"/>
+                            <ellipse cx="100" cy="80" rx="33" ry="38"/>
+                            <ellipse cx="100" cy="81" rx="45" ry="52"/>
+                          </g>
+                          <!-- Left Spider-Man Eye Lens -->
+                          <path d="M62,73 C68,61 86,65 93,79 C85,87 67,85 62,73 Z" fill="#ffffff" stroke="#0f172a" stroke-width="4.2" stroke-linejoin="round"/>
+                          <!-- Right Spider-Man Eye Lens -->
+                          <path d="M138,73 C132,61 114,65 107,79 C115,87 133,85 138,73 Z" fill="#ffffff" stroke="#0f172a" stroke-width="4.2" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+
+                      <span class="spidey-badge opacity-0 translate-y-1 transition-all duration-300 absolute bottom-1 inset-x-1 z-30 text-center text-[8px] font-mono font-bold uppercase tracking-wider bg-rose-600/90 text-white rounded px-1 py-0.5 shadow">
+                        Spidey Mode
+                      </span>
+                    </div>
+                    <input type="file" id="quick-photo-input" accept="image/*" class="hidden" />
+                    <div>
+                      <h2 class="font-bold text-slate-900 dark:text-white text-lg">Ryan Philipp Puerto</h2>
+                      <p class="text-xs font-mono text-violet-600 dark:text-violet-400">BS Computer Science • Bicol University</p>
+                      <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800/60">
+                          Hover photo for Spidey mask
+                        </span>
+                        <button type="button" onclick="document.getElementById('quick-photo-input').click()" class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
+                          <span>Change Photo</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-3 pt-2">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-violet-950/30 border border-slate-200/70 dark:border-violet-800/40 text-center">
+                      <div id="stat-projects" class="text-xl font-extrabold text-slate-900 dark:text-white">3</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Live Websites</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-violet-950/30 border border-slate-200/70 dark:border-violet-800/40 text-center">
+                      <div class="text-xl font-extrabold text-violet-600 dark:text-violet-400">UI/UX</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Responsive Focus</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-violet-950/30 border border-slate-200/70 dark:border-violet-800/40 text-center">
+                      <div class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">100%</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Web Hosted</div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-slate-950 text-slate-300 font-mono text-xs leading-relaxed border border-violet-900/60 shadow-inner">
+                    <div class="text-slate-500">// Core Design Philosophy</div>
+                    <div><span class="text-violet-400">const</span> craftWebsite = () =&gt; ({</div>
+                    <div class="pl-4">layout: <span class="text-emerald-400">'Clean &amp; Responsive'</span>,</div>
+                    <div class="pl-4">interaction: <span class="text-fuchsia-400">'Smooth &amp; Engaging'</span>,</div>
+                    <div class="pl-4">stack: [<span class="text-sky-400">'HTML5'</span>, <span class="text-sky-400">'CSS3'</span>, <span class="text-sky-400">'JS'</span>, <span class="text-sky-400">'Firebase'</span>]</div>
+                    <div>});</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROFILE SECTION (ALL PERSONAL, ACADEMIC & CONTACT INFO) -->
+    <section id="profile" class="py-16 sm:py-20 lg:py-24 2xl:py-32 border-b border-violet-200/50 dark:border-violet-900/30">
+      <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">01 / Profile</span>
+            <h2 class="fluid-section-title font-bold tracking-tight text-slate-900 dark:text-white mt-1">About Me &amp; Profile Details</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Narrative Bio & Design Approach -->
+          <div class="lg:col-span-7 neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 backdrop-blur-md border border-slate-200 dark:border-violet-900/40 p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Who I Am</h3>
+              <p id="profile-about-1" class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+                I am <strong class="font-semibold text-slate-900 dark:text-white">Ryan Philipp Biñas Puerto</strong>, a 2nd Year Bachelor of Science in Computer Science student at <strong class="font-semibold text-slate-900 dark:text-white">Bicol University</strong> and a passionate <strong class="font-semibold text-slate-900 dark:text-white">Web Designer &amp; Front-End Web Developer</strong> based in Legazpi City, Albay.
+              </p>
+              <p id="profile-about-2" class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+                My work bridges visual design and functional code. From multi-page space exploration portals and visual showcase portfolios to interactive cultural websites and cloud-connected applications, I focus on making every interface intuitive, responsive across devices, and memorable to use.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-violet-950/25 border border-slate-200/70 dark:border-violet-800/40">
+                <div class="text-xs font-mono text-violet-600 dark:text-violet-400 font-semibold uppercase">Design Focus</div>
+                <div class="font-semibold text-slate-900 dark:text-white mt-1">Clean UI &amp; Visual Hierarchy</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Structured grids, readable typography, balanced spacing, and cohesive color systems.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-violet-950/25 border border-slate-200/70 dark:border-violet-800/40">
+                <div class="text-xs font-mono text-fuchsia-600 dark:text-fuchsia-400 font-semibold uppercase">Development Focus</div>
+                <div class="font-semibold text-slate-900 dark:text-white mt-1">Interactive Front-End Builds</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Responsive HTML/CSS/JS websites, dynamic user flows, and live GitHub Pages deployment.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Information Directory Card -->
+          <div class="lg:col-span-5 neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 backdrop-blur-md border border-slate-200 dark:border-violet-900/40 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-violet-900/40">
+                <div class="flex items-center gap-3">
+                  <div onclick="this.classList.toggle('spidey-active')" title="Hover (or tap) for Spider-Man mask!" class="spidey-avatar-wrap relative w-14 h-14 rounded-xl bg-gradient-to-tr from-violet-700 via-indigo-600 to-fuchsia-500 flex items-center justify-center text-white font-bold text-base overflow-hidden shrink-0 ring-2 ring-violet-400/40 cursor-pointer select-none">
+                    <img id="profile-avatar-img" src="1.jpg" alt="Ryan Philipp Puerto" class="w-full h-full object-cover object-top relative z-10" />
+                    <span id="profile-avatar-initials" class="relative z-10 hidden">RP</span>
+                    <div class="spidey-mask-overlay absolute inset-0 z-20 flex items-center justify-center">
+                      <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_3px_6px_rgba(0,0,0,0.6)]" aria-hidden="true">
+                        <path d="M53,66 C53,24 147,24 147,66 C149,102 132,135 100,141 C68,135 51,102 53,66 Z" fill="#dc2626" stroke="#450a0a" stroke-width="3"/>
+                        <g stroke="#1f0707" stroke-width="1.5" opacity="0.72" fill="none">
+                          <path d="M100,82 L100,27"/><path d="M100,82 L72,33"/><path d="M100,82 L128,33"/>
+                          <path d="M100,82 L54,58"/><path d="M100,82 L146,58"/><path d="M100,82 L56,96"/>
+                          <path d="M100,82 L144,96"/><path d="M100,82 L100,140"/>
+                          <ellipse cx="100" cy="80" rx="20" ry="23"/><ellipse cx="100" cy="80" rx="38" ry="43"/>
+                        </g>
+                        <path d="M62,73 C68,61 86,65 93,79 C85,87 67,85 62,73 Z" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M138,73 C132,61 114,65 107,79 C115,87 133,85 138,73 Z" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">Personal &amp; Contact Info</h3>
+                    <button type="button" onclick="document.getElementById('quick-photo-input').click()" class="text-[11px] font-mono text-violet-600 dark:text-violet-400 hover:underline">
+                      Change profile picture
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="mt-4 space-y-4 text-sm">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">Full Name</dt>
+                  <dd id="info-fullname" class="font-semibold text-slate-900 dark:text-white sm:text-right">Ryan Philipp Biñas Puerto</dd>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">Role</dt>
+                  <dd id="info-role" class="font-semibold text-violet-600 dark:text-violet-400 sm:text-right">Web Designer &amp; Front-End Developer</dd>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">Education</dt>
+                  <dd id="info-education" class="font-semibold text-slate-900 dark:text-white sm:text-right">BS Computer Science (2nd Year)<br/><span class="text-xs font-normal text-slate-500 dark:text-slate-400">Bicol University</span></dd>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">Location</dt>
+                  <dd id="info-location" class="font-semibold text-slate-900 dark:text-white sm:text-right">Legazpi City, Albay, Philippines</dd>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">Email</dt>
+                  <dd class="sm:text-right">
+                    <button type="button" onclick="copyText('pryanphilipp@gmail.com', 'Email copied to clipboard!')" class="font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 underline decoration-violet-300 dark:decoration-violet-700 underline-offset-4 transition-colors" id="info-email">
+                      pryanphilipp@gmail.com
+                    </button>
+                  </dd>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">Phone</dt>
+                  <dd class="sm:text-right">
+                    <button type="button" onclick="copyText('09163792523', 'Phone number copied!')" class="font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors" id="info-phone">
+                      09163792523
+                    </button>
+                  </dd>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-slate-500 dark:text-slate-400 font-medium">GitHub</dt>
+                  <dd class="sm:text-right">
+                    <a id="info-github" href="https://github.com/pryanphilipp-cmd" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline">
+                      github.com/pryanphilipp-cmd ↗
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-violet-900/40 flex gap-2.5">
+              <button type="button" onclick="copyText('pryanphilipp@gmail.com', 'Email address copied!')" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-sm transition-all">
+                Copy Email Address
+              </button>
+              <button type="button" onclick="openCvModal()" class="py-2.5 px-4 rounded-xl border border-slate-300 dark:border-violet-800/70 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors">
+                Resume / CV
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: EDUCATION, CREDENTIALS & DESIGN WORKFLOW -->
+    <section id="credentials" class="py-16 sm:py-20 lg:py-24 2xl:py-32 bg-violet-50/40 dark:bg-[#0a0815]/80 border-b border-violet-200/50 dark:border-violet-900/30">
+      <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 space-y-14 sm:space-y-16">
+        <!-- Part A: Education & Achievements -->
+        <div>
+          <div class="max-w-2xl 2xl:max-w-3xl mb-10">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">02 / Credentials &amp; Workflow</span>
+            <h2 class="fluid-section-title font-bold tracking-tight text-slate-900 dark:text-white mt-1">Education, Honors &amp; Certifications</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="neon-card rounded-2xl bg-white/95 dark:bg-[#0d0b1a]/95 border border-slate-200 dark:border-violet-900/40 p-6 shadow-sm">
+              <div class="inline-flex items-center px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 font-mono text-xs font-semibold mb-3">
+                Bicol University • Present
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">BS in Computer Science</h3>
+              <p class="text-xs font-mono text-violet-600 dark:text-violet-400 mt-1">2nd Year Undergraduate</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                Focused on software design, data structures, object-oriented programming, and human-centered web interface development.
+              </p>
+            </div>
+
+            <div class="neon-card rounded-2xl bg-white/95 dark:bg-[#0d0b1a]/95 border border-slate-200 dark:border-violet-900/40 p-6 shadow-sm">
+              <div class="inline-flex items-center px-2.5 py-1 rounded-lg bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300 font-mono text-xs font-semibold mb-3">
+                Academic Honor
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">1st Year Dean’s Lister</h3>
+              <p class="text-xs font-mono text-fuchsia-600 dark:text-fuchsia-400 mt-1">Academic Excellence Recognition</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                Awarded Dean’s List distinction for strong academic performance across core computing, programming, and mathematics coursework.
+              </p>
+            </div>
+
+            <div class="neon-card rounded-2xl bg-white/95 dark:bg-[#0d0b1a]/95 border border-slate-200 dark:border-violet-900/40 p-6 shadow-sm">
+              <div class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-semibold mb-3">
+                Verified Certification
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">C++ Essentials 1 Certified</h3>
+              <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mt-1">Cisco Networking Academy / DICT-ITU</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                Certified in core C++ syntax, memory fundamentals, control structures, and algorithmic problem solving.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: 4-Step Web Design Process -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+            <div>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">My Web Design &amp; Build Process</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">How I take a website concept from rough wireframe to a fast, live URL.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 p-5 relative overflow-hidden">
+              <span class="text-3xl font-extrabold font-mono text-violet-500/20 dark:text-violet-400/20 absolute top-3 right-4">01</span>
+              <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center font-mono font-bold text-xs mb-3">01</div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Structure &amp; Wireframe</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">Mapping out content hierarchy, navigation flow, and clear user goals before styling.</p>
+            </div>
+
+            <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 p-5 relative overflow-hidden">
+              <span class="text-3xl font-extrabold font-mono text-violet-500/20 dark:text-violet-400/20 absolute top-3 right-4">02</span>
+              <div class="w-9 h-9 rounded-xl bg-fuchsia-100 dark:bg-fuchsia-950 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center font-mono font-bold text-xs mb-3">02</div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Visual UI &amp; Theme</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">Crafting balanced typography, contrast, custom accents, and mobile-first layouts.</p>
+            </div>
+
+            <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 p-5 relative overflow-hidden">
+              <span class="text-3xl font-extrabold font-mono text-violet-500/20 dark:text-violet-400/20 absolute top-3 right-4">03</span>
+              <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono font-bold text-xs mb-3">03</div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Front-End Engineering</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">Writing clean semantic HTML5, modern CSS3/Tailwind, and interactive JavaScript logic.</p>
+            </div>
+
+            <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 p-5 relative overflow-hidden">
+              <span class="text-3xl font-extrabold font-mono text-violet-500/20 dark:text-violet-400/20 absolute top-3 right-4">04</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-xs mb-3">04</div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Deploy &amp; Optimize</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">Testing across mobile/desktop viewports and deploying live via GitHub Pages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION -->
+    <section id="skills" class="py-16 sm:py-20 lg:py-24 2xl:py-32 border-b border-violet-200/50 dark:border-violet-900/30">
+      <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+        <div class="max-w-2xl 2xl:max-w-3xl mb-10 sm:mb-12">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">03 / Capabilities</span>
+          <h2 class="fluid-section-title font-bold tracking-tight text-slate-900 dark:text-white mt-1">Skills &amp; Core Strengths</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3">
+            A balanced combination of visual web design principles, modern front-end development, cloud integration, and programming fundamentals.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Category 1: Web Design & UI/UX -->
+          <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 backdrop-blur-md border border-slate-200 dark:border-violet-900/40 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center border border-violet-200/60 dark:border-violet-800/50">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Web Design &amp; UI/UX</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Visual layout, composition &amp; user flow</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">Responsive Web Layout &amp; Grid Systems</span>
+                  <span class="font-mono text-violet-600 dark:text-violet-400">95%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-violet-600 to-fuchsia-500 rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">Visual Hierarchy, Typography &amp; Color Contrast</span>
+                  <span class="font-mono text-violet-600 dark:text-violet-400">90%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-violet-600 to-fuchsia-500 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">Interactive Prototyping &amp; Visual Graphics (Canva)</span>
+                  <span class="font-mono text-violet-600 dark:text-violet-400">92%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-violet-600 to-fuchsia-500 rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-violet-900/40">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">Mobile-First UI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">Wireframing</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">Canva Design</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">Micro-Interactions</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Front-End Web Development -->
+          <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 backdrop-blur-md border border-slate-200 dark:border-violet-900/40 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-200/60 dark:border-sky-800/50">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Front-End Development</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Turning designs into fast, interactive code</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">HTML5 Semantic Architecture</span>
+                  <span class="font-mono text-sky-600 dark:text-sky-400">95%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">CSS3 (Flexbox, CSS Grid, Custom Animations, Tailwind)</span>
+                  <span class="font-mono text-sky-600 dark:text-sky-400">92%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300">JavaScript (ES6+, DOM Manipulation, Interactive Logic)</span>
+                  <span class="font-mono text-sky-600 dark:text-sky-400">88%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-violet-900/40">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">HTML5</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">CSS3</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">Vanilla JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 text-xs font-medium text-slate-700 dark:text-slate-300">Browser Games</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Cloud, Database & Web Deployment -->
+          <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 backdrop-blur-md border border-slate-200 dark:border-violet-900/40 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Cloud, Backend &amp; Hosting</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Dynamic data, authentication &amp; live deployment</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              Experienced in connecting front-end web interfaces to real-time cloud databases, authentication flows, media storage, and publishing static sites on GitHub Pages.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300">Firebase Auth</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300">Cloud Firestore</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300">Firebase Storage</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-violet-950/50 text-xs font-semibold text-slate-700 dark:text-slate-300">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-violet-950/50 text-xs font-semibold text-slate-700 dark:text-slate-300">GitHub Pages</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Programming & Developer Tools -->
+          <div class="neon-card rounded-2xl bg-white/90 dark:bg-[#0d0b1a]/90 backdrop-blur-md border border-slate-200 dark:border-violet-900/40 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-200/60 dark:border-amber-800/50">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Programming &amp; Tools</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Computer Science foundation &amp; daily editors</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              Strong algorithmic and object-oriented programming background from BS Computer Science coursework, paired with clean code editors and version control workflows.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/60 text-xs font-semibold text-amber-700 dark:text-amber-300">Java (OOP)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/60 text-xs font-semibold text-amber-700 dark:text-amber-300">C++</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-violet-950/50 text-xs font-semibold text-slate-700 dark:text-slate-300">VS Code</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-violet-950/50 text-xs font-semibold text-slate-700 dark:text-slate-300">Sublime Text</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-violet-950/50 text-xs font-semibold text-slate-700 dark:text-slate-300">Dev-C++</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS SECTION (LINKED TO WEBSITES) -->
+    <section id="projects" class="py-16 sm:py-20 lg:py-24 2xl:py-32 border-b border-violet-200/50 dark:border-violet-900/30">
+      <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+        <!-- Section Header & Add Project Button -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">04 / Selected Work</span>
+            <h2 class="fluid-section-title font-bold tracking-tight text-slate-900 dark:text-white mt-1">Featured Web Projects</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl 2xl:max-w-3xl">
+              Explore the websites I have designed and built. Click anywhere on a project card to launch the live site in a new tab.
+            </p>
+          </div>
+
+          <button id="open-add-project-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-violet-600/20 transition-all self-start md:self-auto">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Website Link</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter projects by category">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 text-white shadow-sm shadow-violet-600/25 transition-all">All Projects</button>
+          <button type="button" data-filter="Web Apps" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 text-slate-600 dark:text-slate-300 hover:border-violet-400 transition-all">Web Apps</button>
+          <button type="button" data-filter="Interactive" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 text-slate-600 dark:text-slate-300 hover:border-violet-400 transition-all">Interactive</button>
+          <button type="button" data-filter="Editorial" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 text-slate-600 dark:text-slate-300 hover:border-violet-400 transition-all">Editorial &amp; Visual</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Cards rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DIRECT CONTACT & INQUIRY SECTION -->
+    <section id="contact" class="py-16 sm:py-20 lg:py-24 2xl:py-32">
+      <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+        <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-violet-500/60 via-fuchsia-500/25 to-indigo-500/60 shadow-xl shadow-violet-950/10">
+          <div class="rounded-3xl bg-white/95 dark:bg-[#0d0b1a]/95 backdrop-blur-xl p-5 sm:p-10 lg:p-12 2xl:p-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 2xl:gap-14 items-start">
+              <!-- Left Pitch -->
+              <div class="lg:col-span-5 space-y-5">
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">05 / Let’s Collaborate</span>
+                <h2 class="fluid-section-title font-bold tracking-tight text-slate-900 dark:text-white">Start a Web Project Together</h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Looking for a clean portfolio site, landing page, or responsive front-end interface? Send a direct inquiry below or reach out via email.
+                </p>
+
+                <div class="space-y-3 pt-2 text-sm">
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-violet-950/30 border border-slate-200/70 dark:border-violet-800/40">
+                    <div class="w-9 h-9 rounded-lg bg-violet-100 dark:bg-violet-900/60 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                      <div class="text-[11px] font-mono text-slate-400">Direct Email</div>
+                      <button type="button" onclick="copyText('pryanphilipp@gmail.com', 'Email copied!')" class="font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400">pryanphilipp@gmail.com</button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-violet-950/30 border border-slate-200/70 dark:border-violet-800/40">
+                    <div class="w-9 h-9 rounded-lg bg-fuchsia-100 dark:bg-fuchsia-900/50 text-fuchsia-600 dark:text-fuchsia-300 flex items-center justify-center">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                      <div class="text-[11px] font-mono text-slate-400">GitHub Profile</div>
+                      <a href="https://github.com/pryanphilipp-cmd" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400">@pryanphilipp-cmd ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Quick Inquiry Form -->
+              <form id="contact-form" class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                    <input type="text" id="contact-name" required placeholder="e.g. Alex Santos" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#131026] border border-slate-200 dark:border-violet-800/60 focus:border-violet-500 focus:outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                    <input type="email" id="contact-email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#131026] border border-slate-200 dark:border-violet-800/60 focus:border-violet-500 focus:outline-none text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-type" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Project / Inquiry Type</label>
+                  <select id="contact-type" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#131026] border border-slate-200 dark:border-violet-800/60 focus:border-violet-500 focus:outline-none text-sm">
+                    <option value="Web Design & Front-End Build">Web Design &amp; Front-End Build</option>
+                    <option value="Portfolio / Landing Page">Portfolio / Landing Page</option>
+                    <option value="Internship / Collaboration">Internship / Collaboration</option>
+                    <option value="Other Inquiry">Other Inquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Project Details or Message</label>
+                  <textarea id="contact-message" rows="4" required placeholder="Tell me about your website idea, timeline, or design goals..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#131026] border border-slate-200 dark:border-violet-800/60 focus:border-violet-500 focus:outline-none text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Sends directly to <strong class="text-violet-600 dark:text-violet-400">pryanphilipp@gmail.com</strong></span>
+                  <button id="contact-submit-btn" type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-violet-600/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                    <span id="contact-submit-text">Send Message</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 bg-white/90 dark:bg-[#07060e]/95 backdrop-blur-md border-t border-violet-200/60 dark:border-violet-900/40 py-10 sm:py-12 2xl:py-16">
+    <div class="tv-container max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-mono font-bold text-xs shadow-md shadow-violet-600/30">RP</div>
+            <span class="font-bold text-slate-900 dark:text-white">Ryan Philipp Puerto</span>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+            Web Designer &amp; Front-End Web Developer • Legazpi City, Albay, Philippines
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <a href="#home" class="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">Home</a>
+          <a href="#profile" class="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">Profile</a>
+          <a href="#credentials" class="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">Credentials</a>
+          <a href="#skills" class="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">Projects</a>
+          <a href="#contact" class="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">Contact</a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-100 dark:border-violet-900/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; <span id="current-year">2026</span> Ryan Philipp Biñas Puerto. Crafted with clean HTML, Tailwind CSS &amp; JavaScript.</p>
+        <p class="font-mono text-violet-500 dark:text-violet-400">pryanphilipp@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: CURRICULUM VITAE / RESUME PREVIEW -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Curriculum Vitae — Ryan Philipp Puerto</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Print / Save PDF</span>
+          </button>
+          <button type="button" onclick="closeCvModal()" aria-label="Close CV Modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto text-sm">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h4 class="text-2xl font-extrabold text-slate-900 dark:text-white">Ryan Philipp Biñas Puerto</h4>
+            <p class="text-indigo-600 dark:text-indigo-400 font-medium">Web Designer &amp; Front-End Web Developer</p>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 sm:text-right space-y-0.5 font-mono">
+            <div>Legazpi City, Albay, Philippines</div>
+            <div>pryanphilipp@gmail.com</div>
+            <div>github.com/pryanphilipp-cmd</div>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">Education</h5>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="font-bold text-slate-900 dark:text-white">Bachelor of Science in Computer Science (2nd Year)</div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Bicol University • Legazpi City, Albay</div>
+            <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">1st Year Dean's Lister • Cisco Networking Academy / DICT-ITU C++ Essentials 1 Certified</div>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">Technical &amp; Design Skills</h5>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+              <span class="font-bold text-slate-900 dark:text-white block mb-1">Web Design &amp; UI/UX</span>
+              <span class="text-slate-600 dark:text-slate-300">Responsive Grid Layouts, Typography, Color Systems, Wireframing, Canva Visual Design</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+              <span class="font-bold text-slate-900 dark:text-white block mb-1">Development &amp; Cloud</span>
+              <span class="text-slate-600 dark:text-slate-300">HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), Firebase Auth/Firestore/Storage, GitHub Pages, Java, C++</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">Selected Web Projects</h5>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <li><strong class="text-slate-900 dark:text-white">Moon Expedition Portal:</strong> Multi-page lunar mission archive built with responsive HTML5/CSS3 and hosted on GitHub Pages.</li>
+            <li><strong class="text-slate-900 dark:text-white">Rhandom Visuals Website:</strong> Creative visual design and digital showcase portfolio built with modern responsive layouts.</li>
+            <li><strong class="text-slate-900 dark:text-white">Sarok Website:</strong> Custom-designed web experience highlighting clean visual presentation, cultural theme, and responsive navigation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT WEBSITE PROJECT -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="project-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Add Website Project</h3>
+        <button type="button" onclick="closeProjectModal()" aria-label="Close Project Modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="project-form" class="mt-4 space-y-4">
+        <input type="hidden" id="proj-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Project / Website Title</label>
+          <input type="text" id="proj-title" required placeholder="e.g. Moon Expedition Portal" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Category</label>
+            <select id="proj-category" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+              <option value="Web Apps">Web Apps</option>
+              <option value="Interactive">Interactive</option>
+              <option value="Editorial">Editorial</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Role</label>
+            <input type="text" id="proj-role" required placeholder="Web Designer & Developer" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Live Website URL</label>
+          <input type="url" id="proj-url" required placeholder="https://pryanphilipp-cmd.github.io/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Description</label>
+          <textarea id="proj-desc" rows="3" required placeholder="Brief summary of the website design and features..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tags (comma separated)</label>
+          <input type="text" id="proj-tags" placeholder="HTML5, CSS3, JavaScript, Firebase" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Default Projects Data linked directly to Ryan's 3 live websites
+    const defaultProjects = [
+      {
+        id: 'proj-moon',
+        title: 'Moon Expedition — Lunar Missions Portal',
+        category: 'Editorial',
+        role: 'Web Designer & Front-End Developer',
+        url: 'https://pryanphilipp-cmd.github.io/finalsproject/',
+        description: 'A multi-page space exploration website covering Apollo 11, 12, 13, and Artemis I & II missions. Designed with structured editorial layouts, readable mission timelines, and responsive navigation.',
+        tags: ['HTML5', 'CSS3', 'Multi-Page UI', 'GitHub Pages'],
+        theme: 'from-slate-900 via-indigo-950 to-slate-800',
+        badge: 'LIVE SITE'
+      },
+      {
+        id: 'proj-rhandom-visuals',
+        title: 'Rhandom Visuals — Creative Showcase Website',
+        category: 'Editorial',
+        role: 'Web Designer & Front-End Developer',
+        url: 'https://pryanphilipp-cmd.github.io/Rhandom-Visuals/',
+        description: 'A dedicated creative visual portfolio and showcase website featuring clean gallery compositions, modern typography, high-contrast visual hierarchy, and smooth mobile-friendly browsing.',
+        tags: ['Web Design', 'UI/UX', 'HTML5', 'CSS3', 'GitHub Pages'],
+        theme: 'from-indigo-600 via-violet-600 to-fuchsia-600',
+        badge: 'LIVE SITE'
+      },
+      {
+        id: 'proj-sarok',
+        title: 'Sarok — Cultural & Visual Web Experience',
+        category: 'Interactive',
+        role: 'Web Designer & Front-End Developer',
+        url: 'https://pryanphilipp-cmd.github.io/sarok/',
+        description: 'A custom-crafted web experience showcasing heritage and visual storytelling through balanced layout structure, intuitive navigation, and responsive front-end engineering.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI', 'GitHub Pages'],
+        theme: 'from-amber-600 via-orange-600 to-rose-600',
+        badge: 'LIVE SITE'
+      }
+    ];
+
+    // Load saved projects (reset if old unlinked defaults were cached)
+    let storedProjects = JSON.parse(localStorage.getItem('ryan_portfolio_projects_v2'));
+    let projects = Array.isArray(storedProjects) && storedProjects.length > 0 ? storedProjects : defaultProjects;
+    let activeFilter = 'all';
+
+    // Toast Notification Helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // Copy to Clipboard Helper (iframe-safe)
+    function copyText(text, feedback) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(feedback || 'Copied!');
+      } catch (err) {
+        showToast('Could not copy text');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Render Projects Grid
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const statEl = document.getElementById('stat-projects');
+      if (statEl) statEl.textContent = projects.length;
+
+      const filtered = activeFilter === 'all'
+        ? projects
+        : projects.filter(p => p.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
+            <p class="text-slate-500 dark:text-slate-400 text-sm">No projects in this category yet. Click "Add Website Link" to add one.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(project => `
+        <article onclick="window.open('${project.url}', '_blank', 'noopener,noreferrer')" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('${project.url}','_blank','noopener,noreferrer');}" class="neon-card cursor-pointer group rounded-2xl bg-white/95 dark:bg-[#0d0b1a]/95 backdrop-blur-md border border-slate-200 dark:border-violet-900/50 overflow-hidden shadow-sm hover:-translate-y-1.5 hover:border-violet-500 dark:hover:border-violet-500 transition-all duration-300 flex flex-col">
+          <!-- Website Preview Banner -->
+          <div class="relative h-48 bg-gradient-to-br ${project.theme || 'from-violet-600 to-indigo-600'} p-5 flex flex-col justify-between overflow-hidden">
+            <!-- Decorative Browser Mockup Bar -->
+            <div class="flex items-center justify-between z-10">
+              <div class="flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="text-[10px] font-mono text-white/85 ml-1 truncate max-w-[155px]">${project.url.replace(/^https?:\/\//, '')}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-md text-[10px] font-mono font-bold tracking-wider text-white group-hover:bg-white group-hover:text-slate-900 transition-colors">
+                ${project.badge || 'LIVE SITE'} ↗
+              </span>
+            </div>
+
+            <!-- Decorative UI Wireframe Shapes -->
+            <div class="z-10 mt-auto">
+              <span class="inline-block text-[11px] font-mono uppercase tracking-wider text-white/80">${project.category}</span>
+              <h3 class="text-lg font-bold text-white leading-snug line-clamp-2 group-hover:underline decoration-white/60 underline-offset-4">${project.title}</h3>
+            </div>
+
+            <div class="absolute -right-6 -bottom-6 w-36 h-36 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+          </div>
+
+          <!-- Project Details Body -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="text-xs font-mono text-violet-600 dark:text-violet-400 font-medium mb-2">${project.role}</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${project.description}
+              </p>
+
+              <!-- Tech / Design Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${(project.tags || []).map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-violet-950/50 border border-transparent dark:border-violet-800/40 text-[11px] font-medium text-slate-700 dark:text-slate-300">${tag}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Action Links -->
+            <div class="pt-4 border-t border-slate-100 dark:border-violet-900/40 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-violet-600 text-white text-xs font-semibold group-hover:bg-violet-600 dark:group-hover:bg-violet-500 shadow-sm transition-colors">
+                <span>Visit Website</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </span>
+
+              <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                <button type="button" onclick="openEditProject('${project.id}')" title="Edit project link" class="p-2 rounded-lg text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-950/60 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                </button>
+                <button type="button" onclick="copyText('${project.url}', 'Website link copied!')" title="Copy website URL" class="p-2 rounded-lg text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-violet-50 dark:hover:bg-violet-950/60 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Buttons Logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/90 dark:bg-[#0d0b1a]/90 border border-slate-200 dark:border-violet-900/40 text-slate-600 dark:text-slate-300 hover:border-violet-400 transition-all';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 text-white shadow-sm shadow-violet-600/25 transition-all';
+        renderProjects();
+      });
+    });
+
+    // Contact Form Handler
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const type = document.getElementById('contact-type').value;
+        const message = document.getElementById('contact-message').value.trim();
+        const subject = encodeURIComponent(`[Portfolio Inquiry] ${type} — from ${name}`);
+        const body = encodeURIComponent(`Hi Ryan,\n\nName: ${name}\nEmail: ${email}\nInquiry Type: ${type}\n\nMessage:\n${message}`);
+        showToast('Opening email draft to Ryan...');
+        window.location.href = `mailto:pryanphilipp@gmail.com?subject=${subject}&body=${body}`;
+      });
+    }
+
+    // Project Modal Controls
+    const projectModal = document.getElementById('project-modal');
+    const projectForm = document.getElementById('project-form');
+
+    document.getElementById('open-add-project-btn').addEventListener('click', () => {
+      document.getElementById('project-modal-title').textContent = 'Add Website Project';
+      projectForm.reset();
+      document.getElementById('proj-id').value = '';
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+    });
+
+    function openEditProject(id) {
+      const proj = projects.find(p => p.id === id);
+      if (!proj) return;
+      document.getElementById('project-modal-title').textContent = 'Edit Website Project';
+      document.getElementById('proj-id').value = proj.id;
+      document.getElementById('proj-title').value = proj.title;
+      document.getElementById('proj-category').value = proj.category;
+      document.getElementById('proj-role').value = proj.role;
+      document.getElementById('proj-url').value = proj.url;
+      document.getElementById('proj-desc').value = proj.description;
+      document.getElementById('proj-tags').value = (proj.tags || []).join(', ');
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    }
+
+    projectForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('proj-id').value;
+      const title = document.getElementById('proj-title').value.trim();
+      const category = document.getElementById('proj-category').value;
+      const role = document.getElementById('proj-role').value.trim();
+      const url = document.getElementById('proj-url').value.trim();
+      const description = document.getElementById('proj-desc').value.trim();
+      const tags = document.getElementById('proj-tags').value
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      const themes = [
+        'from-indigo-600 via-violet-600 to-purple-600',
+        'from-sky-600 via-cyan-600 to-teal-500',
+        'from-slate-800 via-slate-900 to-indigo-950',
+        'from-amber-500 via-orange-600 to-rose-600'
+      ];
+
+      if (id) {
+        projects = projects.map(p => p.id === id ? { ...p, title, category, role, url, description, tags } : p);
+        showToast('Project link updated!');
+      } else {
+        const newProj = {
+          id: 'proj-' + Date.now(),
+          title,
+          category,
+          role,
+          url,
+          description,
+          tags: tags.length ? tags : ['Web Design', 'HTML5', 'CSS3'],
+          theme: themes[projects.length % themes.length],
+          badge: 'LIVE SITE'
+        };
+        projects.unshift(newProj);
+        showToast('New website added to portfolio!');
+      }
+
+      localStorage.setItem('ryan_portfolio_projects_v2', JSON.stringify(projects));
+      renderProjects();
+      closeProjectModal();
+    });
+
+    // Default Built-in Portrait File (1.jpg with automatic white-background cutout removal)
+    const DEFAULT_PORTRAIT_URL = '1.jpg';
+
+    // Removes solid white studio background using flood-fill + edge feathering on Canvas
+    function removeWhiteBackgroundToDataURL(imageSrc, callback) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const maxDim = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+          const visited = new Uint8Array(w * h);
+
+          // Flood-fill from outer border pixels so white dress shirt inside stays intact!
+          const isNearWhite = (idx) => {
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+            return r > 228 && g > 228 && b > 228;
+          };
+
+          const queue = new Int32Array(w * h);
+          let head = 0;
+          let tail = 0;
+
+          const enqueue = (x, y) => {
+            if (x < 0 || x >= w || y < 0 || y >= h) return;
+            const pos = y * w + x;
+            if (visited[pos]) return;
+            visited[pos] = 1;
+            const idx = pos * 4;
+            if (isNearWhite(idx)) {
+              queue[tail++] = pos;
+            }
+          };
+
+          for (let x = 0; x < w; x++) {
+            enqueue(x, 0);
+            enqueue(x, h - 1);
+          }
+          for (let y = 0; y < h; y++) {
+            enqueue(0, y);
+            enqueue(w - 1, y);
+          }
+
+          while (head < tail) {
+            const pos = queue[head++];
+            const x = pos % w;
+            const y = (pos - x) / w;
+            const idx = pos * 4;
+            // Smooth alpha fade on bright edge pixels
+            const brightness = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+            data[idx + 3] = brightness > 244 ? 0 : Math.max(0, Math.round((255 - brightness) * 6));
+
+            enqueue(x + 1, y);
+            enqueue(x - 1, y);
+            enqueue(x, y + 1);
+            enqueue(x, y - 1);
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          callback(canvas.toDataURL('image/png'));
+        } catch (err) {
+          callback(imageSrc);
+        }
+      };
+      img.onerror = () => callback(imageSrc);
+      img.src = imageSrc;
+    }
+
+    // Profile Photo Management
+    function applyProfilePhoto(photoSrc) {
+      const heroImg = document.getElementById('hero-avatar-img');
+      const heroInitials = document.getElementById('hero-avatar-initials');
+      const profImg = document.getElementById('profile-avatar-img');
+      const profInitials = document.getElementById('profile-avatar-initials');
+
+      if (photoSrc) {
+        [heroImg, profImg].forEach(img => {
+          if (!img) return;
+          img.src = photoSrc;
+          img.classList.remove('hidden');
+          img.onerror = () => {
+            img.classList.add('hidden');
+            if (heroInitials) heroInitials.classList.remove('hidden');
+            if (profInitials) profInitials.classList.remove('hidden');
+          };
+        });
+        if (heroInitials) heroInitials.classList.add('hidden');
+        if (profInitials) profInitials.classList.add('hidden');
+      } else {
+        [heroImg, profImg].forEach(img => {
+          if (!img) return;
+          img.src = '';
+          img.classList.add('hidden');
+        });
+        if (heroInitials) heroInitials.classList.remove('hidden');
+        if (profInitials) profInitials.classList.remove('hidden');
+      }
+    }
+
+    // Quick Photo Upload Listener
+    const quickPhotoInput = document.getElementById('quick-photo-input');
+    if (quickPhotoInput) {
+      quickPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          removeWhiteBackgroundToDataURL(event.target.result, (cutoutDataUrl) => {
+            localStorage.setItem('ryan_portfolio_photo_v3', cutoutDataUrl);
+            applyProfilePhoto(cutoutDataUrl);
+            showToast('Profile picture updated!');
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // CV Modal Controls
+    const cvModal = document.getElementById('cv-modal');
+
+    function openCvModal() {
+      if (!cvModal) return;
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+    }
+
+    function closeCvModal() {
+      if (!cvModal) return;
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+    }
+
+    window.openCvModal = openCvModal;
+    window.closeCvModal = closeCvModal;
+
+    // Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+
+    if (localStorage.getItem('ryan_theme') === 'dark' ||
+       (!localStorage.getItem('ryan_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('ryan_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Active Navigation Highlighting on Scroll
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 130;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        if (link.dataset.nav === current) {
+          link.className = 'nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-violet-600 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/60 border border-violet-200/70 dark:border-violet-700/40 transition-all';
+        } else {
+          link.className = 'nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-violet-50/60 dark:hover:bg-violet-950/40 transition-all';
+        }
+      });
+    });
+
+    // Initialize
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    const savedPhoto = localStorage.getItem('ryan_portfolio_photo_v3');
+    if (savedPhoto) {
+      applyProfilePhoto(savedPhoto);
+    } else {
+      applyProfilePhoto(DEFAULT_PORTRAIT_URL);
+      removeWhiteBackgroundToDataURL(DEFAULT_PORTRAIT_URL, (cutoutUrl) => {
+        applyProfilePhoto(cutoutUrl);
+      });
+    }
+    renderProjects();
+  </script>
+</body>
+</html>
